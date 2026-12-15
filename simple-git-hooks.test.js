@@ -1,11 +1,16 @@
-const fs = require("fs");
-const path = require("path");
-const { execSync } = require("child_process");
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import { execSync } from "child_process";
 
-const isEqual = require("lodash.isequal");
+import isEqual from "lodash.isequal";
 
-const simpleGitHooks = require("./simple-git-hooks");
-const { version: packageVersion } = require("./package.json");
+import * as simpleGitHooks from "./simple-git-hooks.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const { version: packageVersion } = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "package.json"), "utf8"),
+);
 
 // Util functions:
 

@@ -6,16 +6,14 @@
  */
 import { setHooksFromConfig, skipInstall } from './simple-git-hooks.js'
 
-if (skipInstall()) {
-    process.exit(0)
+if (!skipInstall()) {
+    setHooksFromConfig(process.cwd(), process.argv)
+        .then(({ isHookChanged }) => {
+            if (!isHookChanged) {
+                // all configured hooks are set but with same contents, silent success
+                return
+            }
+            console.log('[INFO] Successfully set all git hooks')
+        })
+        .catch(e => console.log('[ERROR], Was not able to set git hooks. Error: ' + e))
 }
-
-setHooksFromConfig(process.cwd(), process.argv)
-    .then(({ isHookChanged }) => {
-        if (!isHookChanged) {
-            // all configured hooks are set but with same contents, silent success
-            return
-        }
-        console.log('[INFO] Successfully set all git hooks')
-    })
-    .catch(e => console.log('[ERROR], Was not able to set git hooks. Error: ' + e))

@@ -474,7 +474,7 @@ async function _getConfigFromFile(projectRootPath, fileName) {
         }
         // handle `.json` with `JSON.parse`, `import()` requires `with:{type:'json'}` which does not work for all engines
         if (filePath.endsWith('.json')) {
-            return JSON.parse(fs.readFileSync(filePath, 'utf8'))
+            return JSON.parse(fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''))
         }
         const result =  await import(url.pathToFileURL(filePath)) // handle `.cjs`, `.js`, `.mjs`
         return result.default || result
